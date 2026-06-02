@@ -1,15 +1,12 @@
 import * as Alchemy from "alchemy"
 import * as Cloudflare from "alchemy/Cloudflare"
 import * as Effect from "effect/Effect"
-import type * as Layer from "effect/Layer"
-import type { StackServices } from "alchemy/Stack"
-import type { State } from "alchemy/State"
 
 export default Alchemy.Stack(
   "AlchemyLoopbackRepro",
   {
-    providers: Cloudflare.providers() as Layer.Layer<Cloudflare.ProviderRequirements, never, StackServices>,
-    state: Cloudflare.state() as Layer.Layer<State, never, StackServices>
+    providers: Cloudflare.providers(),
+    state: Cloudflare.state()
   },
   Effect.gen(function* () {
     const app = yield* Cloudflare.Vite("Website", {
